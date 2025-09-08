@@ -56,6 +56,19 @@ npm run build
 
 Set `VITE_API_URL` to point the frontend to your backend when hosting them separately.
 
+## 3D Performance Notes
+
+- GLTF decoding: The viewer is configured for Draco and Meshopt compressed glTFs and KTX2 textures.
+  - Draco decoder is loaded from Google's CDN.
+  - Meshopt decoder is bundled via Three.js examples.
+  - KTX2 transcoder is fetched from the Three.js CDN and auto-detects GPU support.
+- Mobile optimizations:
+  - Canvas DPR is clamped and MSAA disabled to reduce fill-rate cost.
+  - AdaptiveDpr dynamically lowers DPR under load.
+  - Models are loaded via React Suspense with a lightweight loading overlay.
+
+If hosting in an offline environment, consider serving the Draco and Basis/KTX2 decoder assets locally and updating the decoder base URLs accordingly in `frontend/src/components/ThreeRoom.tsx`.
+
 ## Testing
 
 Backend unit tests can be executed with:
